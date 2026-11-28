@@ -3,6 +3,29 @@
   "product": "pntrades",
   "releases": [
     {
+      "version": "1.1.2",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека, на старой плагин не будет обновляться.",
+      "changelogUrl": "https://github.com/PnFolder/pnTrades/blob/master/.pnlibrary/changelogs/1.1.2.md",
+      "publishedAt": "2026-11-28T17:21:39Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnTrades-1.1.2.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnTrades/releases/download/v1.1.2/pnTrades-1.1.2.jar",
+          "sha256": "26c7dcdb70bc0fabb98ad193dd64657828838917a4e259fa7466b42d32c22bae",
+          "size": 400086
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
