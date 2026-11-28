@@ -6,12 +6,10 @@ import org.pnfolder.pnlibrary.api.diagnostics.report.DiagnosticContainer;
 import org.pnfolder.pnlibrary.api.logging.PnLogger;
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext;
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration;
-import org.pnfolder.pnlibrary.api.remote.PolicyErrorAction;
+import org.pnfolder.pnlibrary.api.remote.result.PolicyErrorAction;
 import org.pnfolder.pnlibrary.api.remote.RemotePolicySettings;
 import org.pnfolder.pnlibrary.api.runtime.PnLibrary;
-import org.pnfolder.pnlibrary.api.runtime.PnLibraryIdentity;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryProvider;
-import org.pnfolder.pnlibrary.api.updates.product.UpdateChannel;
 import ru.privatenull.log.Log;
 
 import java.util.Map;
@@ -20,7 +18,7 @@ import java.util.logging.Level;
 /** Managed pnLibrary integration: diagnostics, remote policy and updates. */
 public final class PnLibraryRuntime implements AutoCloseable {
 
-    public static final String MINIMUM_VERSION = "0.1.0-dev.6";
+    public static final String MINIMUM_VERSION = "0.1.0-dev.7";
     private static final String MODULE_ID = "pntrades";
     private static final int BSTATS_PROJECT_ID = 35050;
     private static final String FASTSTATS_TOKEN = "a41706ca3e9826e2273f5bb903215b89";
@@ -69,11 +67,8 @@ public final class PnLibraryRuntime implements AutoCloseable {
                     .remotePolicy(RemotePolicySettings.builder()
                             .source(POLICY_SOURCE)
                             .onError(PolicyErrorAction.KEEP_RUNNING)
-                            .support(PnLibraryIdentity.SUPPORT_URL)
                             .build())
                     .updates(UPDATE_OWNER, UPDATE_REPOSITORY, updater -> updater
-                            .channel(UpdateChannel.STABLE)
-                            .automaticDownload(false)
                             .configurationBackup(owner.getDataFolder().toPath(), "config.yml", "gui.yml")
                             .artifact("(?i)^pnTrades-[0-9].*\\.jar$", 17)));
             Log.attach(moduleSink(module.getLogger()));
